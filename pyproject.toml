@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "zigpi"
 version = "0.1.0"
 description = "Control Tapo bulbs from a Zigbee dimmer switch via zigbee2mqtt and MQTT."
+readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
