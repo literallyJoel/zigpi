@@ -12,6 +12,9 @@ dependencies = [
     "paho-mqtt==2.2.0",
 ]
 
+[project.scripts]
+zigpi = "zigpi.__main__:main"
+
 [tool.setuptools]
 packages = ["zigpi"]
 
