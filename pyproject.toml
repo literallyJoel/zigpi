@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zigpi"
+version = "0.1.0"
+description = "Control Tapo bulbs from a Zigbee dimmer switch via zigbee2mqtt and MQTT."
+requires-python = ">=3.11"
+dependencies = [
+    "python-kasa==0.13.0",
+    "paho-mqtt==2.2.0",
+]
+
+[tool.setuptools]
+packages = ["zigpi"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "B", "UP", "SIM", "RUF", "ASYNC", "PIE", "RET"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests poll for conditions that differ from test to test.
+"tests/*" = ["ASYNC110"]
