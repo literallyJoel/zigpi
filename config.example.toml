@@ -1,0 +1,40 @@
+# zigpi configuration.
+#
+# Copy to ~/.config/zigpi/config.toml, or point ZIGPI_CONFIG at another path.
+# It holds your Tapo password, so keep it private: chmod 600.
+
+[mqtt]
+host = "127.0.0.1"
+port = 1883
+# Only if your MQTT broker requires a login:
+# username = ""
+# password = ""
+# zigbee2mqtt's mqtt.base_topic setting.
+base_topic = "zigbee2mqtt"
+# The dimmer's friendly name in zigbee2mqtt, or its IEEE address.
+dimmer = "my-dimmer"
+
+[tapo]
+# The Tapo account the bulbs are registered to.
+# TAPO_USERNAME and TAPO_PASSWORD in the environment take precedence.
+username = ""
+password = ""
+# Seconds to wait for a bulb to answer.
+timeout = 8
+
+[lighting]
+warm_kelvin = 2700        # colour temperature when a bulb turns on from off
+default_brightness = 10   # percent, until the bulbs have been read
+min_brightness = 1        # percent; dimming down stops here
+refresh_interval = 30     # seconds of dimmer inactivity before the bulbs are re-read
+
+# One entry per side of the dimmer. `name` is the end of that side's actions:
+# "on_left" and "brightness_step_up_left" belong to "left".
+# `zigpi discover` lists your bulbs' addresses.
+[[groups]]
+name = "left"
+bulbs = ["192.168.1.10", "192.168.1.11"]
+
+[[groups]]
+name = "right"
+bulbs = ["192.168.1.12", "192.168.1.13"]
