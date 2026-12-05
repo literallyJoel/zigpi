@@ -12,6 +12,9 @@ dependencies = [
     "paho-mqtt==2.2.0",
 ]
 
+[project.optional-dependencies]
+dev = ["ruff==0.17.6"]
+
 [project.scripts]
 zigpi = "zigpi.__main__:main"
 
