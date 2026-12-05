@@ -1,0 +1,18 @@
+[Unit]
+Description=zigpi: Zigbee dimmer to Tapo bulbs bridge
+After=network-online.target mosquitto.service zigbee2mqtt.service
+Wants=network-online.target
+
+[Service]
+User=@USER@
+Environment=ZIGPI_CONFIG=@CONFIG@
+ExecStart=@ZIGPI@ bridge
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

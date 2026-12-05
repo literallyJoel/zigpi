@@ -1,0 +1,20 @@
+# Example zigbee2mqtt configuration for zigpi. Copy it to data/configuration.yaml
+# in your zigbee2mqtt directory and fill in the REPLACE_ME values.
+# Keep the real file private: zigbee2mqtt writes your Zigbee network key into it.
+version: 5
+mqtt:
+  base_topic: zigbee2mqtt   # must match base_topic in zigpi's config.toml
+  server: mqtt://127.0.0.1:1883
+serial:
+  port: REPLACE_ME          # e.g. /dev/serial/by-id/usb-...  (your Zigbee coordinator)
+  adapter: zstack           # set to match your coordinator; see the zigbee2mqtt docs
+advanced:
+  channel: 11               # any 2.4 GHz Zigbee channel from 11 to 26
+  network_key: GENERATE     # zigbee2mqtt creates these on first start
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
+  log_level: info
+frontend:
+  enabled: false
+homeassistant:
+  enabled: false
